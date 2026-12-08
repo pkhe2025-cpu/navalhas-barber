@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navalhas Barber Shop</title>
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --card: #18181c;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --accent: #d4af37;
+      --border: #27272a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding: 20px; }
+    .container { max-width: 760px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    .brand h1 { font-size: 1.6rem; color: var(--accent); }
+    .brand p { color: var(--muted); font-size: 0.95rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .btn { background: var(--accent); color: #111; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    input, textarea { width: 100%; background: #111114; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-top: 6px; margin-bottom: 12px; }
+    label { font-size: 0.9rem; color: var(--muted); display: block; }
+    .hidden { display: none; }
+    .status { font-size: 0.85rem; color: var(--accent); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <h1 id="site-title">Navalhas Barber Shop</h1>
+        <p id="site-subtitle">Estilo, precisão e tradição</p>
+      </div>
+      <div>
+        <a id="booking-link" class="btn" href="https://inbarberapp.com" target="_blank" rel="noopener">Agendar Horário</a>
+        <button id="toggle-admin-btn" class="btn btn-secondary" type="button">🔒 Área do Barbeiro</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Sobre a Barbearia</h2>
+      <p id="site-about" style="margin-top: 8px; color: var(--muted);">
+        Atendimento especializado com tradição e cuidado nos detalhes.
+      </p>
+    </section>
+
+    <section id="admin-panel" class="card hidden">
+      <h2>Painel Administrativo</h2>
+      <div id="login-box">
+        <label>E-mail do barbeiro
+          <input id="admin-email" type="email" placeholder="barbeiro@exemplo.com" />
+        </label>
+        <label>Senha
+          <input id="admin-password" type="password" placeholder="••••••••" />
+        </label>
+        <button id="login-btn" class="btn" type="button">Entrar</button>
+      </div>
+
+      <div id="editor-box" class="hidden">
+        <label>Título da barbearia
+          <input id="input-title" type="text" />
+        </label>
+        <label>Subtítulo / chamada
+          <input id="input-subtitle" type="text" />
+        </label>
+        <label>Descrição / avisos
+          <textarea id="input-about" rows="3"></textarea>
+        </label>
+        <label>Link de agendamento
+          <input id="input-booking" type="url" />
+        </label>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="save-btn" class="btn" type="button">Salvar no Firestore</button>
+          <button id="logout-btn" class="btn btn-secondary" type="button">Sair</button>
+        </div>
+      </div>
+
+      <p id="admin-status" class="status"></p>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Cole aqui o firebaseConfig do projeto navalhas-barber-1b9db
+    const firebaseConfig = {
+      apiKey: "COLE_SUA_API_KEY",
+      authDomain: "navalhas-barber-1b9db.firebaseapp.com",
+      projectId: "navalhas-barber-1b9db",
+      storageBucket: "navalhas-barber-1b9db.appspot.com",
+      messagingSenderId: "COLE_SENDER_ID",
+      appId: "COLE_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const configRef = doc(db, "navalhas_config", "principal");
+
+    const els = {
+      siteTitle: document.getElementById("site-title"),
+      siteSubtitle: document.getElementById("site-subtitle"),
+      siteAbout: document.getElementById("site-about"),
+      bookingLink: document.getElementById("booking-link"),
+      toggleAdminBtn: document.getElementById("toggle-admin-btn"),
+      adminPanel: document.getElementById("admin-panel"),
+      loginBox: document.getElementById("login-box"),
+      editorBox: document.getElementById("editor-box"),
+      emailInput: document.getElementById("admin-email"),
+      passwordInput: document.getElementById("admin-password"),
+      loginBtn: document.getElementById("login-btn"),
+      logoutBtn: document.getElementById("logout-btn"),
+      saveBtn: document.getElementById("save-btn"),
+      inputTitle: document.getElementById("input-title"),
+      inputSubtitle: document.getElementById("input-subtitle"),
+      inputAbout: document.getElementById("input-about"),
+      inputBooking: document.getElementById("input-booking"),
+      status: document.getElementById("admin-status")
+    };
+
+    function applyData(data) {
+      if (!data) return;
+      if (data.title) { els.siteTitle.textContent = data.title; els.inputTitle.value = data.title; }
+      if (data.subtitle) { els.siteSubtitle.textContent = data.subtitle; els.inputSubtitle.value = data.subtitle; }
+      if (data.about) { els.siteAbout.textContent = data.about; els.inputAbout.value = data.about; }
+      if (data.bookingUrl) { els.bookingLink.href = data.bookingUrl; els.inputBooking.value = data.bookingUrl; }
+    }
+
+    async function loadConfig() {
+      try {
+        const snap = await getDoc(configRef);
+        if (snap.exists()) applyData(snap.data());
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    els.toggleAdminBtn.addEventListener("click", () => {
+      els.adminPanel.classList.toggle("hidden");
+    });
+
+    els.loginBtn.addEventListener("click", async () => {
+      els.status.textContent = "Autenticando...";
+      try {
+        await signInWithEmailAndPassword(auth, els.emailInput.value.trim(), els.passwordInput.value);
+        els.status.textContent = "Login realizado.";
+      } catch (err) {
+        els.status.textContent = "Erro no login: " + err.message;
+      }
+    });
+
+    els.logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      els.status.textContent = "Sessão encerrada.";
+    });
+
+    els.saveBtn.addEventListener("click", async () => {
+      els.status.textContent = "Salvando alterações...";
+      const payload = {
+        title: els.inputTitle.value.trim(),
+        subtitle: els.inputSubtitle.value.trim(),
+        about: els.inputAbout.value.trim(),
+        bookingUrl: els.inputBooking.value.trim()
+      };
+      try {
+        await setDoc(configRef, payload, { merge: true });
+        applyData(payload);
+        els.status.textContent = "Alterações salvas com sucesso!";
+      } catch (err) {
+        els.status.textContent = "Erro ao salvar: " + err.message;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        els.loginBox.classList.add("hidden");
+        els.editorBox.classList.remove("hidden");
+      } else {
+        els.loginBox.classList.remove("hidden");
+        els.editorBox.classList.add("hidden");
+      }
+    });
+
+    loadConfig();
+  </script>
+</body>
+</html>
