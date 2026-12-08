@@ -506,7 +506,7 @@
         </p>
 
         <div class="hero-btns">
-          <a id="cta-hero-booking" href="https://inbarberapp.com" target="_blank" rel="noopener" class="btn btn-gold">
+          <a id="cta-hero-booking" href="https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef" target="_blank" rel="noopener" class="btn btn-gold">
             Agendar horário ↗
           </a>
           <a href="#servicos" class="btn btn-outline">Ver serviços</a>
@@ -686,7 +686,7 @@
         <div class="cta-box">
           <h3>Agendar horário</h3>
           <p>O agendamento é feito somente na plataforma oficial. Acesse o link para consultar a disponibilidade e concluir sua reserva por lá.</p>
-          <a id="cta-box-booking" href="https://inbarberapp.com" target="_blank" rel="noopener" class="btn btn-gold">
+          <a id="cta-box-booking" href="https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef" target="_blank" rel="noopener" class="btn btn-gold">
             Ir para agendamento ↗
           </a>
         </div>
@@ -694,7 +694,7 @@
         <div class="cta-box">
           <h3>Gerenciar agendamentos</h3>
           <p>Todos os agendamentos são realizados e gerenciados exclusivamente pelo link oficial.</p>
-          <a id="cta-manage-booking" href="https://inbarberapp.com" target="_blank" rel="noopener" class="btn btn-outline">
+          <a id="cta-manage-booking" href="https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef" target="_blank" rel="noopener" class="btn btn-outline">
             Acessar meus horários ↗
           </a>
         </div>
@@ -703,10 +703,10 @@
           <div class="section-tag">A Navalhas Te Espera</div>
           <h3 style="font-size: 1.6rem;">Vamos marcar?</h3>
           <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;">
-            <a id="cta-footer-booking" href="https://inbarberapp.com" target="_blank" rel="noopener" class="btn btn-gold">
+            <a id="cta-footer-booking" href="https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef" target="_blank" rel="noopener" class="btn btn-gold">
               📅 Agendar pelo link oficial
             </a>
-            <a id="cta-instagram" href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-outline">
+            <a id="cta-instagram" href="https://www.instagram.com/navalhas_barber_shop01?fqnt=MWViZDIybWs0cjEwbA==" target="_blank" rel="noopener" class="btn btn-outline">
               ◎ Ver Instagram
             </a>
           </div>
@@ -741,6 +741,10 @@
           <label>
             Link oficial de agendamento
             <input id="edit-booking-url" type="url" />
+          </label>
+          <label>
+            Link do Instagram
+            <input id="edit-instagram-url" type="url" />
           </label>
           <label>
             Horário de atendimento
@@ -859,8 +863,10 @@
       infoPhone: document.getElementById("info-phone"),
       editSubtitle: document.getElementById("edit-subtitle"),
       editBookingUrl: document.getElementById("edit-booking-url"),
+      editInstagramUrl: document.getElementById("edit-instagram-url"),
       editHours: document.getElementById("edit-hours"),
       editPhone: document.getElementById("edit-phone"),
+      instagramLink: document.getElementById("cta-instagram"),
       bookingLinks: [
         document.getElementById("cta-hero-booking"),
         document.getElementById("cta-box-booking"),
@@ -875,7 +881,7 @@
       const inputEl = document.getElementById(inputId);
       const cleanUrl = (url || "").trim();
 
-      if (inputEl && cleanUrl) {
+      if (inputEl) {
         inputEl.value = cleanUrl;
       }
 
@@ -908,6 +914,10 @@
         });
         ui.editBookingUrl.value = data.bookingUrl;
       }
+      if (data.instagramUrl) {
+        if (ui.instagramLink) ui.instagramLink.href = data.instagramUrl;
+        ui.editInstagramUrl.value = data.instagramUrl;
+      }
 
       imageSlots.forEach(({ key, imgId, slotId, inputId }) => {
         if (Object.prototype.hasOwnProperty.call(data, key)) {
@@ -921,6 +931,9 @@
         const snap = await getDoc(configDocRef);
         if (snap.exists()) {
           applyConfig(snap.data());
+        } else {
+          ui.editBookingUrl.value = ui.bookingLinks[0]?.href || "";
+          ui.editInstagramUrl.value = ui.instagramLink?.href || "";
         }
       } catch (error) {
         console.warn("Não foi possível carregar configurações do Firestore:", error);
@@ -954,6 +967,7 @@
       const payload = {
         subtitle: ui.editSubtitle.value.trim(),
         bookingUrl: ui.editBookingUrl.value.trim(),
+        instagramUrl: ui.editInstagramUrl.value.trim(),
         hours: ui.editHours.value.trim(),
         phone: ui.editPhone.value.trim()
       };
