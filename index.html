@@ -17,6 +17,7 @@
       --text: #f5f5f7;
       --muted: #a8a8b3;
       --border: #282830;
+      --danger: #d94e4e;
     }
 
     * {
@@ -36,7 +37,7 @@
       line-height: 1.6;
     }
 
-    h1, h2, h3, .brand-font {
+    h1, h2, h3, h4, .brand-font {
       font-family: 'Cinzel', Georgia, serif;
       letter-spacing: 0.03em;
     }
@@ -63,7 +64,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(12, 12, 14, 0.92);
+      background: rgba(12, 12, 14, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -121,12 +122,17 @@
       justify-content: center;
       gap: 8px;
       border-radius: 10px;
-      padding: 11px 18px;
+      padding: 11px 16px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       border: 1px solid transparent;
       transition: 0.2s ease;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.84rem;
     }
 
     .btn-gold {
@@ -147,6 +153,12 @@
     .btn-outline:hover {
       border-color: var(--gold);
       color: var(--gold);
+    }
+
+    .btn-danger {
+      background: rgba(217, 78, 78, 0.12);
+      color: #ff8b8b;
+      border-color: rgba(217, 78, 78, 0.4);
     }
 
     /* Hero */
@@ -213,7 +225,6 @@
       color: var(--muted);
     }
 
-    /* Espaços vazios para imagens */
     .photo-slot {
       margin-top: 24px;
       border-radius: 16px;
@@ -392,14 +403,29 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .gallery-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
     }
 
     .gallery-slot {
       margin-top: 0;
       min-height: 150px;
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
+      border-radius: 0;
+      border: none;
+    }
+
+    .gallery-caption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+      border-top: 1px solid var(--border);
     }
 
     /* Booking & Info */
@@ -431,14 +457,70 @@
       margin-bottom: 16px;
     }
 
-    /* Admin Panel */
+    /* Admin Panel - Visual inspirado no vídeo */
     #admin-section {
-      background: #111115;
+      background: #0d0d10;
+    }
+
+    .admin-shell {
+      background: #141418;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .admin-brand-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-tab {
+      background: #1c1c22;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .admin-box {
+      background: #19191f;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .admin-box-title {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 12px;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-bottom: 12px;
     }
@@ -448,17 +530,44 @@
       margin-top: 6px;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0b0b0d;
+      border: 1px solid #2e2e38;
+      background: #101014;
       color: var(--text);
       font-family: inherit;
+      font-size: 0.92rem;
     }
 
-    .admin-subtitle {
-      font-size: 1rem;
-      color: var(--gold);
-      margin: 18px 0 10px;
-      font-family: 'Cinzel', serif;
+    input[type="file"] {
+      padding: 8px;
+      font-size: 0.82rem;
+    }
+
+    .admin-preview {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .admin-preview:not([src]),
+    .admin-preview[src=""] {
+      display: none;
+    }
+
+    .admin-sticky-bar {
+      position: sticky;
+      bottom: 10px;
+      z-index: 25;
+      background: rgba(20, 20, 24, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
     }
 
     .hidden {
@@ -496,20 +605,20 @@
   </header>
 
   <main id="topo">
-    <!-- HERO -->
+    <!-- HERO / CAPA -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">Penha • São Paulo</div>
-        <h1 id="hero-title">Tradição na <em>Navalhas, estilo campeão.</em></h1>
+        <div class="eyebrow" id="hero-eyebrow">Penha • São Paulo</div>
+        <h1 id="hero-heading">Tradição na <em id="hero-italic">Navalhas, estilo campeão.</em></h1>
         <p class="lead" id="hero-subtitle">
           Cortes, barba e acabamentos com a equipe campeã do Hair Brasil. Faça seu agendamento exclusivamente pelo nosso link de agendamento.
         </p>
 
         <div class="hero-btns">
           <a id="cta-hero-booking" href="https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef" target="_blank" rel="noopener" class="btn btn-gold">
-            Agendar horário ↗
+            Agendar horário
           </a>
-          <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+          <a id="cta-hero-services" href="#servicos" class="btn btn-outline">Ver serviços</a>
         </div>
 
         <div class="stats-row">
@@ -527,22 +636,21 @@
           </div>
         </div>
 
-        <!-- Espaço vazio para banner Hair Brasil -->
         <div class="photo-slot" id="slot-banner">
-          <img id="img-banner" alt="Banner Hair Brasil — Navalhas Barber Shop" />
+          <img id="img-banner" alt="Foto de capa — Navalhas Barber Shop" />
           <div class="photo-placeholder">
-            <strong>Espaço para Banner / Conquista</strong>
-            Adicione o link da imagem no modo Admin
+            <strong>Foto de capa</strong>
+            Adicione no painel Admin
           </div>
         </div>
       </div>
     </section>
 
-    <!-- NOSSA HISTÓRIA & EQUIPE -->
+    <!-- HISTÓRIA E EQUIPE -->
     <section id="historia" class="block">
       <div class="container">
         <div class="section-tag">Nossa História</div>
-        <h2 class="section-title" id="story-title">Da Bahia para São Paulo, com a navalhas Barber Shop.</h2>
+        <h2 class="section-title" id="story-title">Da Bahia para São Paulo, com a Navalhas Barber Shop.</h2>
 
         <div class="story-text" id="story-body">
           <p>
@@ -556,37 +664,15 @@
           </p>
         </div>
 
-        <!-- Espaço vazio para foto da equipe -->
         <div class="photo-slot team-slot" id="slot-team">
-          <img id="img-team" alt="Equipe Navalhas Barber Shop" />
+          <img id="img-team" alt="Foto da equipe — Navalhas Barber Shop" />
           <div class="photo-placeholder">
-            <strong>Espaço para Foto da Equipe</strong>
-            Adicione o link da foto no modo Admin
+            <strong>Foto da equipe</strong>
+            Adicione no painel Admin
           </div>
         </div>
 
-        <div class="barbers-grid">
-          <article class="barber-card">
-            <div class="barber-icon">✂</div>
-            <h3>Isaac Trindade</h3>
-            <p>17 anos de profissão. Nascido na Bahia, é referência em degradê e acabamento na navalha.</p>
-            <span class="pill">Fundador</span>
-          </article>
-
-          <article class="barber-card">
-            <div class="barber-icon">✦</div>
-            <h3>Kaká Navalhas</h3>
-            <p>Cassiano Oliveira, irmão do Isaac. Mestre em barba, desenhos e freestyle.</p>
-            <span class="pill">Barbeiro</span>
-          </article>
-
-          <article class="barber-card">
-            <div class="barber-icon">★</div>
-            <h3>Paraíba</h3>
-            <p>João Pedro traz precisão e cortes modernos para quem quer sair na régua.</p>
-            <span class="pill">Barbeiro • 11 anos de profissão</span>
-          </article>
-        </div>
+        <div class="barbers-grid" id="barbers-public-list"></div>
       </div>
     </section>
 
@@ -595,76 +681,17 @@
       <div class="container">
         <div class="section-tag">Serviços e Preços</div>
         <h2 class="section-title">Escolha o seu estilo</h2>
-
-        <div class="services-stack">
-          <div class="price-card">
-            <h3>Cortes</h3>
-            <div class="service-row"><span>Corte masculino</span><span class="service-price">R$ 45</span></div>
-            <div class="service-row"><span>Corte penteado</span><span class="service-price">R$ 60</span></div>
-            <div class="service-row"><span>Corte completo</span><span class="service-price">R$ 75</span></div>
-          </div>
-
-          <div class="price-card">
-            <h3>Combos</h3>
-            <div class="service-row"><span>Corte + sobrancelha</span><span class="service-price">R$ 50</span></div>
-            <div class="service-row"><span>Corte + barba</span><span class="service-price">R$ 80</span></div>
-          </div>
-
-          <div class="price-card">
-            <h3>Barba e sobrancelha</h3>
-            <div class="service-row"><span>Barba</span><span class="service-price">R$ 35</span></div>
-            <div class="service-row"><span>Sobrancelha</span><span class="service-price">R$ 10</span></div>
-          </div>
-
-          <div class="price-card">
-            <h3>Tratamentos e química</h3>
-            <div class="service-row"><span>Hidratação</span><span class="service-price">R$ 25</span></div>
-            <div class="service-row"><span>Progressiva</span><span class="service-price">R$ 100</span></div>
-            <div class="service-row"><span>Botox capilar</span><span class="service-price">R$ 100</span></div>
-            <div class="service-row"><span>Relaxamento</span><span class="service-price">R$ 70</span></div>
-            <div class="service-row"><span>Esfoliação facial</span><span class="service-price">R$ 45</span></div>
-            <div class="service-row"><span>Luzes</span><span class="service-price">R$ 150</span></div>
-            <div class="service-row"><span>Pigmentação</span><span class="service-price">R$ 30</span></div>
-          </div>
-        </div>
-
+        <div class="services-stack" id="services-public-list"></div>
         <p class="payment-note" id="payment-note">Pagamento em dinheiro, Pix ou cartão.</p>
       </div>
     </section>
 
-    <!-- TRABALHOS E CONQUISTAS -->
+    <!-- GALERIA -->
     <section id="trabalhos" class="block">
       <div class="container">
         <div class="section-tag">Nosso Trabalho</div>
-        <h2 class="section-title">Trabalhos e conquistas</h2>
-
-        <!-- 6 espaços vazios para fotos dos trabalhos -->
-        <div class="gallery-grid">
-          <div class="photo-slot gallery-slot" id="slot-work-1">
-            <img id="img-work-1" alt="Trabalho 1" />
-            <div class="photo-placeholder"><strong>Foto 1</strong>Modo Admin</div>
-          </div>
-          <div class="photo-slot gallery-slot" id="slot-work-2">
-            <img id="img-work-2" alt="Trabalho 2" />
-            <div class="photo-placeholder"><strong>Foto 2</strong>Modo Admin</div>
-          </div>
-          <div class="photo-slot gallery-slot" id="slot-work-3">
-            <img id="img-work-3" alt="Trabalho 3" />
-            <div class="photo-placeholder"><strong>Foto 3</strong>Modo Admin</div>
-          </div>
-          <div class="photo-slot gallery-slot" id="slot-work-4">
-            <img id="img-work-4" alt="Trabalho 4" />
-            <div class="photo-placeholder"><strong>Foto 4</strong>Modo Admin</div>
-          </div>
-          <div class="photo-slot gallery-slot" id="slot-work-5">
-            <img id="img-work-5" alt="Trabalho 5" />
-            <div class="photo-placeholder"><strong>Foto 5</strong>Modo Admin</div>
-          </div>
-          <div class="photo-slot gallery-slot" id="slot-work-6">
-            <img id="img-work-6" alt="Trabalho 6" />
-            <div class="photo-placeholder"><strong>Foto 6</strong>Modo Admin</div>
-          </div>
-        </div>
+        <h2 class="section-title">Galeria</h2>
+        <div class="gallery-grid" id="gallery-public-list"></div>
       </div>
     </section>
 
@@ -714,88 +741,149 @@
       </div>
     </section>
 
-    <!-- PAINEL ADMINISTRATIVO (FIREBASE AUTH + FIRESTORE) -->
+    <!-- PAINEL ADMINISTRATIVO -->
     <section id="admin-section" class="block hidden">
       <div class="container">
-        <div class="section-tag">Acesso Restrito</div>
-        <h2 class="section-title">Área do Barbeiro (Isaac)</h2>
+        <div class="admin-shell">
+          <div class="admin-brand-kicker">Navalhas Barber Shop</div>
+          <h2 class="section-title" style="margin-bottom: 10px;">Editar o site</h2>
 
-        <div id="login-box" class="cta-box">
-          <label>
-            E-mail
-            <input id="admin-email" type="email" placeholder="isaac@navalhas.com" autocomplete="username" />
-          </label>
-          <label>
-            Senha
-            <input id="admin-password" type="password" placeholder="••••••••" autocomplete="current-password" />
-          </label>
-          <button id="login-btn" class="btn btn-gold" type="button">Entrar</button>
-        </div>
-
-        <div id="editor-box" class="cta-box hidden">
-          <div class="admin-subtitle">Informações e Links</div>
-          <label>
-            Chamada principal (Hero)
-            <input id="edit-subtitle" type="text" />
-          </label>
-          <label>
-            Link oficial de agendamento
-            <input id="edit-booking-url" type="url" />
-          </label>
-          <label>
-            Link do Instagram
-            <input id="edit-instagram-url" type="url" />
-          </label>
-          <label>
-            Horário de atendimento
-            <input id="edit-hours" type="text" />
-          </label>
-          <label>
-            Telefone / WhatsApp
-            <input id="edit-phone" type="text" />
-          </label>
-
-          <div class="admin-subtitle">Links das Imagens (opcional)</div>
-          <label>
-            Banner Hair Brasil (URL)
-            <input id="edit-img-banner" type="url" placeholder="https://..." />
-          </label>
-          <label>
-            Foto da Equipe (URL)
-            <input id="edit-img-team" type="url" placeholder="https://..." />
-          </label>
-          <label>
-            Trabalho 1 (URL)
-            <input id="edit-img-work-1" type="url" placeholder="https://..." />
-          </label>
-          <label>
-            Trabalho 2 (URL)
-            <input id="edit-img-work-2" type="url" placeholder="https://..." />
-          </label>
-          <label>
-            Trabalho 3 (URL)
-            <input id="edit-img-work-3" type="url" placeholder="https://..." />
-          </label>
-          <label>
-            Trabalho 4 (URL)
-            <input id="edit-img-work-4" type="url" placeholder="https://..." />
-          </label>
-          <label>
-            Trabalho 5 (URL)
-            <input id="edit-img-work-5" type="url" placeholder="https://..." />
-          </label>
-          <label>
-            Trabalho 6 (URL)
-            <input id="edit-img-work-6" type="url" placeholder="https://..." />
-          </label>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
-            <button id="save-btn" class="btn btn-gold" type="button">Salvar alterações</button>
-            <button id="logout-btn" class="btn btn-outline" type="button">Sair</button>
+          <div id="login-box" class="admin-box">
+            <label>
+              E-mail
+              <input id="admin-email" type="email" placeholder="isaac@navalhas.com" autocomplete="username" />
+            </label>
+            <label>
+              Senha
+              <input id="admin-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+            </label>
+            <button id="login-btn" class="btn btn-gold" type="button">Entrar</button>
           </div>
-        </div>
 
-        <p id="admin-status" class="status-msg"></p>
+          <div id="editor-box" class="hidden">
+            <div class="admin-tabs">
+              <button class="admin-tab active" data-tab="capa" type="button">Capa</button>
+              <button class="admin-tab" data-tab="historia" type="button">História e equipe</button>
+              <button class="admin-tab" data-tab="servicos" type="button">Serviços e preços</button>
+              <button class="admin-tab" data-tab="galeria" type="button">Galeria</button>
+            </div>
+
+            <!-- ABA CAPA -->
+            <div id="tab-capa" class="admin-tab-panel">
+              <div class="admin-box">
+                <label>
+                  Tag superior
+                  <input id="edit-eyebrow" type="text" />
+                </label>
+                <label>
+                  Título principal
+                  <input id="edit-hero-prefix" type="text" />
+                </label>
+                <label>
+                  Trecho em itálico dourado
+                  <input id="edit-hero-italic" type="text" />
+                </label>
+                <label>
+                  Descrição da capa
+                  <textarea id="edit-subtitle" rows="3"></textarea>
+                </label>
+                <label>
+                  Texto do botão de agendamento
+                  <input id="edit-btn-booking-text" type="text" />
+                </label>
+                <label>
+                  Texto do botão de serviços
+                  <input id="edit-btn-services-text" type="text" />
+                </label>
+                <label>
+                  Link oficial de agendamento
+                  <input id="edit-booking-url" type="url" />
+                </label>
+                <label>
+                  Link do Instagram
+                  <input id="edit-instagram-url" type="url" />
+                </label>
+                <label>
+                  Horário de atendimento
+                  <input id="edit-hours" type="text" />
+                </label>
+                <label>
+                  Telefone / WhatsApp
+                  <input id="edit-phone" type="text" />
+                </label>
+              </div>
+
+              <div class="admin-box">
+                <div class="admin-box-title">Foto de capa</div>
+                <img id="preview-banner" class="admin-preview" alt="Prévia da foto de capa" />
+                <label>
+                  URL da foto (HTTPS)
+                  <input id="edit-img-banner" type="url" placeholder="https://..." />
+                </label>
+                <label>
+                  Enviar foto do aparelho
+                  <input id="file-banner" type="file" accept="image/*" />
+                </label>
+                <button id="remove-banner-btn" class="btn btn-danger btn-sm" type="button">Remover foto</button>
+              </div>
+            </div>
+
+            <!-- ABA HISTÓRIA E EQUIPE -->
+            <div id="tab-historia" class="admin-tab-panel hidden">
+              <div class="admin-box">
+                <label>
+                  Título da história
+                  <input id="edit-story-title" type="text" />
+                </label>
+                <label>
+                  Texto da história (separe parágrafos com linha em branco)
+                  <textarea id="edit-story-body" rows="6"></textarea>
+                </label>
+              </div>
+
+              <div class="admin-box">
+                <div class="admin-box-title">Foto da equipe</div>
+                <img id="preview-team" class="admin-preview" alt="Prévia da foto da equipe" />
+                <label>
+                  URL da foto (HTTPS)
+                  <input id="edit-img-team" type="url" placeholder="https://..." />
+                </label>
+                <label>
+                  Enviar foto do aparelho
+                  <input id="file-team" type="file" accept="image/*" />
+                </label>
+                <button id="remove-team-btn" class="btn btn-danger btn-sm" type="button">Remover foto</button>
+              </div>
+
+              <div id="admin-barbers-container"></div>
+            </div>
+
+            <!-- ABA SERVIÇOS E PREÇOS -->
+            <div id="tab-servicos" class="admin-tab-panel hidden">
+              <div id="admin-services-container"></div>
+              <div class="admin-box">
+                <label>
+                  Observação de pagamento
+                  <input id="edit-payment-note" type="text" />
+                </label>
+              </div>
+            </div>
+
+            <!-- ABA GALERIA -->
+            <div id="tab-galeria" class="admin-tab-panel hidden">
+              <div id="admin-gallery-container"></div>
+              <button id="add-gallery-btn" class="btn btn-outline btn-sm" type="button">+ Adicionar foto</button>
+            </div>
+
+            <div class="admin-sticky-bar">
+              <button id="save-btn" class="btn btn-gold" type="button">Salvar alterações</button>
+              <button id="reset-btn" class="btn btn-outline" type="button">Restaurar padrão</button>
+              <button id="logout-btn" class="btn btn-outline" type="button">Sair</button>
+            </div>
+          </div>
+
+          <p id="admin-status" class="status-msg"></p>
+        </div>
       </div>
     </section>
   </main>
@@ -836,16 +924,93 @@
     const db = getFirestore(app);
     const configDocRef = doc(db, "navalhas_config", "principal");
 
-    const imageSlots = [
-      { key: "bannerUrl", imgId: "img-banner", slotId: "slot-banner", inputId: "edit-img-banner" },
-      { key: "teamUrl", imgId: "img-team", slotId: "slot-team", inputId: "edit-img-team" },
-      { key: "work1Url", imgId: "img-work-1", slotId: "slot-work-1", inputId: "edit-img-work-1" },
-      { key: "work2Url", imgId: "img-work-2", slotId: "slot-work-2", inputId: "edit-img-work-2" },
-      { key: "work3Url", imgId: "img-work-3", slotId: "slot-work-3", inputId: "edit-img-work-3" },
-      { key: "work4Url", imgId: "img-work-4", slotId: "slot-work-4", inputId: "edit-img-work-4" },
-      { key: "work5Url", imgId: "img-work-5", slotId: "slot-work-5", inputId: "edit-img-work-5" },
-      { key: "work6Url", imgId: "img-work-6", slotId: "slot-work-6", inputId: "edit-img-work-6" }
-    ];
+    const DEFAULT_DATA = {
+      eyebrow: "Penha • São Paulo",
+      heroPrefix: "Tradição na ",
+      heroItalic: "Navalhas, estilo campeão.",
+      subtitle: "Cortes, barba e acabamentos com a equipe campeã do Hair Brasil. Faça seu agendamento exclusivamente pelo nosso link de agendamento.",
+      btnBookingText: "Agendar horário",
+      btnServicesText: "Ver serviços",
+      bookingUrl: "https://chat.inbarberapp.com/?id=4e922055-275a-4a00-908a-5edf449b0fef",
+      instagramUrl: "https://www.instagram.com/navalhas_barber_shop01?fqnt=MWViZDIybWs0cjEwbA==",
+      hours: "Atendimento das 08h às 21h",
+      phone: "+55 (11) 91024-9213",
+      bannerUrl: "",
+      teamUrl: "",
+      storyTitle: "Da Bahia para São Paulo, com a Navalhas Barber Shop.",
+      storyBody: [
+        "A Navalhas nasceu do sonho de Isaac Trindade. Baiano, ele trouxe para São Paulo a disciplina e o capricho de quem aprendeu o ofício cedo e já soma 17 anos de profissão.",
+        "Ao lado do irmão Cassiano Oliveira, o Kaká Navalhas, transformou a barbearia em ponto de encontro na Penha. Depois chegou João Pedro, o Paraíba, completando um time que respira técnica e respeito pelo cliente.",
+        "Esse trabalho levou a equipe ao topo: a conquista no campeonato Hair Brasil, prova de que cada degradê e cada barba alinhada aqui é feito com nível de competição."
+      ].join("\n\n"),
+      barbers: [
+        {
+          icon: "✂",
+          name: "Isaac Trindade",
+          role: "Fundador",
+          description: "17 anos de profissão. Nascido na Bahia, é referência em degradê e acabamento na navalha."
+        },
+        {
+          icon: "✦",
+          name: "Kaká Navalhas",
+          role: "Barbeiro",
+          description: "Cassiano Oliveira, irmão do Isaac. Mestre em barba, desenhos e freestyle."
+        },
+        {
+          icon: "★",
+          name: "Paraíba",
+          role: "Barbeiro • 11 anos de profissão",
+          description: "João Pedro traz precisão e cortes modernos para quem quer sair na régua."
+        }
+      ],
+      serviceCategories: [
+        {
+          title: "Cortes",
+          items: [
+            { name: "Corte masculino", price: "45" },
+            { name: "Corte penteado", price: "60" },
+            { name: "Corte completo", price: "75" }
+          ]
+        },
+        {
+          title: "Combos",
+          items: [
+            { name: "Corte + sobrancelha", price: "50" },
+            { name: "Corte + barba", price: "80" }
+          ]
+        },
+        {
+          title: "Barba e sobrancelha",
+          items: [
+            { name: "Barba", price: "35" },
+            { name: "Sobrancelha", price: "10" }
+          ]
+        },
+        {
+          title: "Tratamentos e química",
+          items: [
+            { name: "Hidratação", price: "25" },
+            { name: "Progressiva", price: "100" },
+            { name: "Botox capilar", price: "100" },
+            { name: "Relaxamento", price: "70" },
+            { name: "Esfoliação facial", price: "45" },
+            { name: "Luzes", price: "150" },
+            { name: "Pigmentação", price: "30" }
+          ]
+        }
+      ],
+      paymentNote: "Pagamento em dinheiro, Pix ou cartão.",
+      gallery: [
+        { caption: "", url: "" },
+        { caption: "", url: "" },
+        { caption: "", url: "" },
+        { caption: "", url: "" },
+        { caption: "", url: "" },
+        { caption: "", url: "" }
+      ]
+    };
+
+    let currentState = structuredClone(DEFAULT_DATA);
 
     const ui = {
       openAdminBtn: document.getElementById("open-admin-btn"),
@@ -857,36 +1022,144 @@
       loginBtn: document.getElementById("login-btn"),
       logoutBtn: document.getElementById("logout-btn"),
       saveBtn: document.getElementById("save-btn"),
+      resetBtn: document.getElementById("reset-btn"),
       status: document.getElementById("admin-status"),
-      heroSubtitle: document.getElementById("hero-subtitle"),
-      infoHours: document.getElementById("info-hours"),
-      infoPhone: document.getElementById("info-phone"),
+      editEyebrow: document.getElementById("edit-eyebrow"),
+      editHeroPrefix: document.getElementById("edit-hero-prefix"),
+      editHeroItalic: document.getElementById("edit-hero-italic"),
       editSubtitle: document.getElementById("edit-subtitle"),
+      editBtnBookingText: document.getElementById("edit-btn-booking-text"),
+      editBtnServicesText: document.getElementById("edit-btn-services-text"),
       editBookingUrl: document.getElementById("edit-booking-url"),
       editInstagramUrl: document.getElementById("edit-instagram-url"),
       editHours: document.getElementById("edit-hours"),
       editPhone: document.getElementById("edit-phone"),
-      instagramLink: document.getElementById("cta-instagram"),
-      bookingLinks: [
-        document.getElementById("cta-hero-booking"),
-        document.getElementById("cta-box-booking"),
-        document.getElementById("cta-manage-booking"),
-        document.getElementById("cta-footer-booking")
-      ]
+      editImgBanner: document.getElementById("edit-img-banner"),
+      fileBanner: document.getElementById("file-banner"),
+      removeBannerBtn: document.getElementById("remove-banner-btn"),
+      editStoryTitle: document.getElementById("edit-story-title"),
+      editStoryBody: document.getElementById("edit-story-body"),
+      editImgTeam: document.getElementById("edit-img-team"),
+      fileTeam: document.getElementById("file-team"),
+      removeTeamBtn: document.getElementById("remove-team-btn"),
+      editPaymentNote: document.getElementById("edit-payment-note"),
+      addGalleryBtn: document.getElementById("add-gallery-btn")
     };
 
-    function setPhotoSlot(url, imgId, slotId, inputId) {
+    function fileToCompressedDataUrl(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function applyPublicSite(data) {
+      document.getElementById("hero-eyebrow").textContent = data.eyebrow || DEFAULT_DATA.eyebrow;
+      const heroHeading = document.getElementById("hero-heading");
+      heroHeading.innerHTML = `${escapeHtml(data.heroPrefix ?? DEFAULT_DATA.heroPrefix)}<em>${escapeHtml(data.heroItalic ?? DEFAULT_DATA.heroItalic)}</em>`;
+      document.getElementById("hero-subtitle").textContent = data.subtitle || DEFAULT_DATA.subtitle;
+
+      const heroBooking = document.getElementById("cta-hero-booking");
+      heroBooking.textContent = data.btnBookingText || DEFAULT_DATA.btnBookingText;
+      const heroServices = document.getElementById("cta-hero-services");
+      heroServices.textContent = data.btnServicesText || DEFAULT_DATA.btnServicesText;
+
+      const bookingUrl = data.bookingUrl || DEFAULT_DATA.bookingUrl;
+      ["cta-hero-booking", "cta-box-booking", "cta-manage-booking", "cta-footer-booking"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = bookingUrl;
+      });
+
+      const instaEl = document.getElementById("cta-instagram");
+      if (instaEl) instaEl.href = data.instagramUrl || DEFAULT_DATA.instagramUrl;
+
+      document.getElementById("info-hours").textContent = data.hours || DEFAULT_DATA.hours;
+      document.getElementById("info-phone").textContent = data.phone || DEFAULT_DATA.phone;
+      document.getElementById("payment-note").textContent = data.paymentNote || DEFAULT_DATA.paymentNote;
+
+      renderSlotImage(data.bannerUrl, "img-banner", "slot-banner");
+      renderSlotImage(data.teamUrl, "img-team", "slot-team");
+
+      document.getElementById("story-title").textContent = data.storyTitle || DEFAULT_DATA.storyTitle;
+      const storyBodyEl = document.getElementById("story-body");
+      const paragraphs = (data.storyBody || "")
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+      storyBodyEl.innerHTML = (paragraphs.length ? paragraphs : DEFAULT_DATA.storyBody.split("\n\n"))
+        .map((p) => `<p>${escapeHtml(p)}</p>`)
+        .join("");
+
+      const barbersList = data.barbers?.length ? data.barbers : DEFAULT_DATA.barbers;
+      document.getElementById("stat-barbers").textContent = String(barbersList.length);
+      document.getElementById("barbers-public-list").innerHTML = barbersList
+        .map(
+          (b) => `
+          <article class="barber-card">
+            <div class="barber-icon">${escapeHtml(b.icon || "✂")}</div>
+            <h3>${escapeHtml(b.name || "")}</h3>
+            <p>${escapeHtml(b.description || "")}</p>
+            <span class="pill">${escapeHtml(b.role || "")}</span>
+          </article>`
+        )
+        .join("");
+
+      const categories = data.serviceCategories?.length ? data.serviceCategories : DEFAULT_DATA.serviceCategories;
+      document.getElementById("services-public-list").innerHTML = categories
+        .map(
+          (cat) => `
+          <div class="price-card">
+            <h3>${escapeHtml(cat.title)}</h3>
+            ${(cat.items || [])
+              .map(
+                (item) => `
+                <div class="service-row">
+                  <span>${escapeHtml(item.name)}</span>
+                  <span class="service-price">R$ ${escapeHtml(item.price)}</span>
+                </div>`
+              )
+              .join("")}
+          </div>`
+        )
+        .join("");
+
+      const gallery = data.gallery?.length ? data.gallery : DEFAULT_DATA.gallery;
+      document.getElementById("gallery-public-list").innerHTML = gallery
+        .map((g, idx) => {
+          const hasUrl = Boolean((g.url || "").trim());
+          return `
+          <div class="gallery-card">
+            <div class="photo-slot gallery-slot ${hasUrl ? "has-image" : ""}">
+              ${hasUrl ? `<img src="${escapeAttr(g.url)}" alt="${escapeAttr(g.caption || `Trabalho ${idx + 1}`)}" />` : ""}
+              <div class="photo-placeholder"><strong>Foto ${idx + 1}</strong>Modo Admin</div>
+            </div>
+            ${g.caption ? `<div class="gallery-caption">${escapeHtml(g.caption)}</div>` : ""}
+          </div>`;
+        })
+        .join("");
+    }
+
+    function renderSlotImage(url, imgId, slotId) {
       const imgEl = document.getElementById(imgId);
       const slotEl = document.getElementById(slotId);
-      const inputEl = document.getElementById(inputId);
-      const cleanUrl = (url || "").trim();
-
-      if (inputEl) {
-        inputEl.value = cleanUrl;
-      }
-
-      if (cleanUrl) {
-        imgEl.src = cleanUrl;
+      const clean = (url || "").trim();
+      if (clean) {
+        imgEl.src = clean;
         slotEl.classList.add("has-image");
       } else {
         imgEl.removeAttribute("src");
@@ -894,51 +1167,266 @@
       }
     }
 
-    function applyConfig(data) {
-      if (!data) return;
-      if (data.subtitle) {
-        ui.heroSubtitle.textContent = data.subtitle;
-        ui.editSubtitle.value = data.subtitle;
-      }
-      if (data.hours) {
-        ui.infoHours.textContent = data.hours;
-        ui.editHours.value = data.hours;
-      }
-      if (data.phone) {
-        ui.infoPhone.textContent = data.phone;
-        ui.editPhone.value = data.phone;
-      }
-      if (data.bookingUrl) {
-        ui.bookingLinks.forEach((el) => {
-          if (el) el.href = data.bookingUrl;
+    function fillAdminInputs(data) {
+      ui.editEyebrow.value = data.eyebrow || "";
+      ui.editHeroPrefix.value = data.heroPrefix || "";
+      ui.editHeroItalic.value = data.heroItalic || "";
+      ui.editSubtitle.value = data.subtitle || "";
+      ui.editBtnBookingText.value = data.btnBookingText || "";
+      ui.editBtnServicesText.value = data.btnServicesText || "";
+      ui.editBookingUrl.value = data.bookingUrl || "";
+      ui.editInstagramUrl.value = data.instagramUrl || "";
+      ui.editHours.value = data.hours || "";
+      ui.editPhone.value = data.phone || "";
+
+      ui.editImgBanner.value = data.bannerUrl || "";
+      document.getElementById("preview-banner").src = data.bannerUrl || "";
+
+      ui.editStoryTitle.value = data.storyTitle || "";
+      ui.editStoryBody.value = data.storyBody || "";
+      ui.editImgTeam.value = data.teamUrl || "";
+      document.getElementById("preview-team").src = data.teamUrl || "";
+
+      ui.editPaymentNote.value = data.paymentNote || "";
+
+      renderAdminBarbers(data.barbers || DEFAULT_DATA.barbers);
+      renderAdminServices(data.serviceCategories || DEFAULT_DATA.serviceCategories);
+      renderAdminGallery(data.gallery || DEFAULT_DATA.gallery);
+    }
+
+    function renderAdminBarbers(barbers) {
+      const container = document.getElementById("admin-barbers-container");
+      container.innerHTML = barbers
+        .map(
+          (b, idx) => `
+          <div class="admin-box">
+            <div class="admin-box-title">Barbeiro ${idx + 1}</div>
+            <label>
+              Nome
+              <input class="barber-name" data-idx="${idx}" type="text" value="${escapeAttr(b.name)}" />
+            </label>
+            <label>
+              Cargo
+              <input class="barber-role" data-idx="${idx}" type="text" value="${escapeAttr(b.role)}" />
+            </label>
+            <label>
+              Descrição
+              <textarea class="barber-desc" data-idx="${idx}" rows="3">${escapeHtml(b.description)}</textarea>
+            </label>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderAdminServices(categories) {
+      const container = document.getElementById("admin-services-container");
+      container.innerHTML = categories
+        .map(
+          (cat, cIdx) => `
+          <div class="admin-box">
+            <div class="admin-box-title">${escapeHtml(cat.title)}</div>
+            ${(cat.items || [])
+              .map(
+                (item, sIdx) => `
+                <div style="border-top: 1px solid #282832; padding-top: 12px; margin-top: 12px;">
+                  <label>
+                    Serviço ${sIdx + 1}
+                    <input class="svc-name" data-c="${cIdx}" data-s="${sIdx}" type="text" value="${escapeAttr(item.name)}" />
+                  </label>
+                  <label>
+                    Preço (R$)
+                    <input class="svc-price" data-c="${cIdx}" data-s="${sIdx}" type="text" value="${escapeAttr(item.price)}" />
+                  </label>
+                  <button class="btn btn-danger btn-sm del-svc-btn" data-c="${cIdx}" data-s="${sIdx}" type="button">Excluir</button>
+                </div>`
+              )
+              .join("")}
+            <button class="btn btn-outline btn-sm add-svc-btn" data-c="${cIdx}" type="button" style="margin-top: 14px;">Adicionar serviço</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderAdminGallery(gallery) {
+      const container = document.getElementById("admin-gallery-container");
+      container.innerHTML = gallery
+        .map(
+          (g, idx) => `
+          <div class="admin-box">
+            <div class="admin-box-title">Imagem ${idx + 1}</div>
+            <label>
+              Legenda
+              <input class="gal-caption" data-idx="${idx}" type="text" value="${escapeAttr(g.caption || "")}" placeholder="Ex.: Degradê lateral com freestyle" />
+            </label>
+            <div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 6px;">Foto ${idx + 1}</div>
+            ${g.url ? `<img class="admin-preview" src="${escapeAttr(g.url)}" alt="Prévia Foto ${idx + 1}" />` : ""}
+            <label>
+              URL da foto (HTTPS)
+              <input class="gal-url" data-idx="${idx}" type="url" value="${escapeAttr(g.url || "")}" placeholder="https://..." />
+            </label>
+            <label>
+              Enviar foto do aparelho
+              <input class="gal-file" data-idx="${idx}" type="file" accept="image/*" />
+            </label>
+            <button class="btn btn-danger btn-sm del-gal-btn" data-idx="${idx}" type="button">Remover foto</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function collectFromAdminInputs() {
+      const barbers = currentState.barbers.map((b, idx) => ({
+        ...b,
+        name: document.querySelector(`.barber-name[data-idx="${idx}"]`)?.value.trim() ?? b.name,
+        role: document.querySelector(`.barber-role[data-idx="${idx}"]`)?.value.trim() ?? b.role,
+        description: document.querySelector(`.barber-desc[data-idx="${idx}"]`)?.value.trim() ?? b.description
+      }));
+
+      const serviceCategories = currentState.serviceCategories.map((cat, cIdx) => ({
+        title: cat.title,
+        items: (cat.items || []).map((item, sIdx) => ({
+          name: document.querySelector(`.svc-name[data-c="${cIdx}"][data-s="${sIdx}"]`)?.value.trim() ?? item.name,
+          price: document.querySelector(`.svc-price[data-c="${cIdx}"][data-s="${sIdx}"]`)?.value.trim() ?? item.price
+        }))
+      }));
+
+      const gallery = currentState.gallery.map((g, idx) => ({
+        caption: document.querySelector(`.gal-caption[data-idx="${idx}"]`)?.value.trim() ?? g.caption,
+        url: document.querySelector(`.gal-url[data-idx="${idx}"]`)?.value.trim() ?? g.url
+      }));
+
+      return {
+        eyebrow: ui.editEyebrow.value.trim(),
+        heroPrefix: ui.editHeroPrefix.value,
+        heroItalic: ui.editHeroItalic.value.trim(),
+        subtitle: ui.editSubtitle.value.trim(),
+        btnBookingText: ui.editBtnBookingText.value.trim(),
+        btnServicesText: ui.editBtnServicesText.value.trim(),
+        bookingUrl: ui.editBookingUrl.value.trim(),
+        instagramUrl: ui.editInstagramUrl.value.trim(),
+        hours: ui.editHours.value.trim(),
+        phone: ui.editPhone.value.trim(),
+        bannerUrl: ui.editImgBanner.value.trim(),
+        storyTitle: ui.editStoryTitle.value.trim(),
+        storyBody: ui.editStoryBody.value.trim(),
+        teamUrl: ui.editImgTeam.value.trim(),
+        barbers,
+        serviceCategories,
+        paymentNote: ui.editPaymentNote.value.trim(),
+        gallery
+      };
+    }
+
+    // Abas do painel
+    document.querySelectorAll(".admin-tab").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        const target = tabBtn.dataset.tab;
+        document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
+        tabBtn.classList.add("active");
+        document.querySelectorAll(".admin-tab-panel").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
         });
-        ui.editBookingUrl.value = data.bookingUrl;
-      }
-      if (data.instagramUrl) {
-        if (ui.instagramLink) ui.instagramLink.href = data.instagramUrl;
-        ui.editInstagramUrl.value = data.instagramUrl;
-      }
-
-      imageSlots.forEach(({ key, imgId, slotId, inputId }) => {
-        if (Object.prototype.hasOwnProperty.call(data, key)) {
-          setPhotoSlot(data[key], imgId, slotId, inputId);
-        }
       });
-    }
+    });
 
-    async function loadConfig() {
-      try {
-        const snap = await getDoc(configDocRef);
-        if (snap.exists()) {
-          applyConfig(snap.data());
-        } else {
-          ui.editBookingUrl.value = ui.bookingLinks[0]?.href || "";
-          ui.editInstagramUrl.value = ui.instagramLink?.href || "";
-        }
-      } catch (error) {
-        console.warn("Não foi possível carregar configurações do Firestore:", error);
+    // Foto de capa
+    ui.fileBanner.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      ui.status.textContent = "Preparando foto da capa...";
+      const dataUrl = await fileToCompressedDataUrl(file);
+      ui.editImgBanner.value = dataUrl;
+      document.getElementById("preview-banner").src = dataUrl;
+      ui.status.textContent = "Foto da capa carregada. Clique em Salvar alterações.";
+    });
+
+    ui.removeBannerBtn.addEventListener("click", () => {
+      ui.editImgBanner.value = "";
+      ui.fileBanner.value = "";
+      document.getElementById("preview-banner").removeAttribute("src");
+    });
+
+    // Foto da equipe
+    ui.fileTeam.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      ui.status.textContent = "Preparando foto da equipe...";
+      const dataUrl = await fileToCompressedDataUrl(file);
+      ui.editImgTeam.value = dataUrl;
+      document.getElementById("preview-team").src = dataUrl;
+      ui.status.textContent = "Foto da equipe carregada. Clique em Salvar alterações.";
+    });
+
+    ui.removeTeamBtn.addEventListener("click", () => {
+      ui.editImgTeam.value = "";
+      ui.fileTeam.value = "";
+      document.getElementById("preview-team").removeAttribute("src");
+    });
+
+    // Serviços: adicionar / excluir
+    document.getElementById("admin-services-container").addEventListener("click", (e) => {
+      currentState = collectFromAdminInputs();
+      if (e.target.classList.contains("add-svc-btn")) {
+        const cIdx = Number(e.target.dataset.c);
+        currentState.serviceCategories[cIdx].items.push({ name: "Novo serviço", price: "0" });
+        renderAdminServices(currentState.serviceCategories);
+      } else if (e.target.classList.contains("del-svc-btn")) {
+        const cIdx = Number(e.target.dataset.c);
+        const sIdx = Number(e.target.dataset.s);
+        currentState.serviceCategories[cIdx].items.splice(sIdx, 1);
+        renderAdminServices(currentState.serviceCategories);
       }
-    }
+    });
+
+    // Galeria: adicionar / remover / enviar foto
+    ui.addGalleryBtn.addEventListener("click", () => {
+      currentState = collectFromAdminInputs();
+      currentState.gallery.push({ caption: "", url: "" });
+      renderAdminGallery(currentState.gallery);
+    });
+
+    document.getElementById("admin-gallery-container").addEventListener("click", (e) => {
+      if (e.target.classList.contains("del-gal-btn")) {
+        const idx = Number(e.target.dataset.idx);
+        currentState = collectFromAdminInputs();
+        currentState.gallery[idx].url = "";
+        renderAdminGallery(currentState.gallery);
+      }
+    });
+
+    document.getElementById("admin-gallery-container").addEventListener("change", async (e) => {
+      if (e.target.classList.contains("gal-file")) {
+        const idx = Number(e.target.dataset.idx);
+        const file = e.target.files?.[0];
+        if (!file) return;
+        ui.status.textContent = `Preparando Foto ${idx + 1}...`;
+        currentState = collectFromAdminInputs();
+        currentState.gallery[idx].url = await fileToCompressedDataUrl(file);
+        renderAdminGallery(currentState.gallery);
+        ui.status.textContent = `Foto ${idx + 1} carregada. Clique em Salvar alterações.`;
+      }
+    });
+
+    // Salvar / Restaurar / Login / Logout
+    ui.saveBtn.addEventListener("click", async () => {
+      ui.status.textContent = "Salvando alterações no Firestore...";
+      const payload = collectFromAdminInputs();
+      currentState = payload;
+      try {
+        await setDoc(configDocRef, payload, { merge: true });
+        applyPublicSite(payload);
+        ui.status.textContent = "Alterações salvas com sucesso!";
+      } catch (err) {
+        ui.status.textContent = "Erro ao salvar: " + err.message;
+      }
+    });
+
+    ui.resetBtn.addEventListener("click", () => {
+      currentState = structuredClone(DEFAULT_DATA);
+      fillAdminInputs(currentState);
+      applyPublicSite(currentState);
+      ui.status.textContent = "Campos restaurados para o padrão. Clique em Salvar alterações para gravar.";
+    });
 
     ui.openAdminBtn.addEventListener("click", () => {
       ui.adminSection.classList.toggle("hidden");
@@ -951,9 +1439,9 @@
       ui.status.textContent = "Entrando...";
       try {
         await signInWithEmailAndPassword(auth, ui.emailInput.value.trim(), ui.passwordInput.value);
-        ui.status.textContent = "Autenticado com sucesso.";
-      } catch (error) {
-        ui.status.textContent = "Erro ao entrar: " + error.message;
+        ui.status.textContent = "Login realizado.";
+      } catch (err) {
+        ui.status.textContent = "Erro ao entrar: " + err.message;
       }
     });
 
@@ -962,39 +1450,41 @@
       ui.status.textContent = "Sessão encerrada.";
     });
 
-    ui.saveBtn.addEventListener("click", async () => {
-      ui.status.textContent = "Salvando no Firestore...";
-      const payload = {
-        subtitle: ui.editSubtitle.value.trim(),
-        bookingUrl: ui.editBookingUrl.value.trim(),
-        instagramUrl: ui.editInstagramUrl.value.trim(),
-        hours: ui.editHours.value.trim(),
-        phone: ui.editPhone.value.trim()
-      };
-
-      imageSlots.forEach(({ key, inputId }) => {
-        const inputEl = document.getElementById(inputId);
-        payload[key] = inputEl ? inputEl.value.trim() : "";
-      });
-
-      try {
-        await setDoc(configDocRef, payload, { merge: true });
-        applyConfig(payload);
-        ui.status.textContent = "Alterações salvas com sucesso!";
-      } catch (error) {
-        ui.status.textContent = "Erro ao salvar: " + error.message;
-      }
-    });
-
     onAuthStateChanged(auth, (user) => {
       if (user) {
         ui.loginBox.classList.add("hidden");
         ui.editorBox.classList.remove("hidden");
+        fillAdminInputs(currentState);
       } else {
         ui.loginBox.classList.remove("hidden");
         ui.editorBox.classList.add("hidden");
       }
     });
+
+    async function loadConfig() {
+      try {
+        const snap = await getDoc(configDocRef);
+        if (snap.exists()) {
+          currentState = { ...structuredClone(DEFAULT_DATA), ...snap.data() };
+        }
+      } catch (err) {
+        console.warn("Erro ao carregar Firestore:", err);
+      }
+      applyPublicSite(currentState);
+      fillAdminInputs(currentState);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replaceAll("'", "&#39;");
+    }
 
     loadConfig();
   </script>
