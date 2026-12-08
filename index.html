@@ -3,113 +3,849 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Navalhas Barber Shop</title>
+  <title>Navalhas Barber Shop — Penha • São Paulo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f0f11;
-      --card: #18181c;
-      --text: #f4f4f6;
-      --muted: #a1a1aa;
-      --accent: #d4af37;
-      --border: #27272a;
+      --bg: #0c0c0e;
+      --surface: #141418;
+      --card: #18181d;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f5f5f7;
+      --muted: #a8a8b3;
+      --border: #282830;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding: 20px; }
-    .container { max-width: 760px; margin: 0 auto; }
-    .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
-    .brand h1 { font-size: 1.6rem; color: var(--accent); }
-    .brand p { color: var(--muted); font-size: 0.95rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
-    .btn { background: var(--accent); color: #111; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
-    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    input, textarea { width: 100%; background: #111114; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-top: 6px; margin-bottom: 12px; }
-    label { font-size: 0.9rem; color: var(--muted); display: block; }
-    .hidden { display: none; }
-    .status { font-size: 0.85rem; color: var(--accent); margin-top: 8px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 12, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--gold-soft);
+    }
+
+    .logo-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0c0c0e;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 36px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.14), transparent 55%);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* Espaços vazios para imagens */
+    .photo-slot {
+      margin-top: 24px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      background: rgba(24, 24, 29, 0.75);
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-slot img:not([src]),
+    .photo-slot img[src=""] {
+      display: none;
+    }
+
+    .photo-placeholder {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .photo-placeholder strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .photo-slot.has-image {
+      border-style: solid;
+      border-color: var(--border);
+    }
+
+    .photo-slot.has-image .photo-placeholder {
+      display: none;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .story-text p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .team-slot {
+      margin: 24px 0;
+      min-height: 240px;
+      aspect-ratio: 4 / 4;
+    }
+
+    .barbers-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .barber-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .barber-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .barber-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .barber-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      font-weight: 600;
+    }
+
+    /* Services */
+    .services-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .price-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 0.95rem;
+    }
+
+    .service-row:last-child {
+      border-bottom: none;
+    }
+
+    .service-price {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .payment-note {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-slot {
+      margin-top: 0;
+      min-height: 150px;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+    }
+
+    /* Booking & Info */
+    .info-list {
+      list-style: none;
+      margin: 18px 0 24px;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .cta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .cta-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    /* Admin Panel */
+    #admin-section {
+      background: #111115;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b0b0d;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .admin-subtitle {
+      font-size: 1rem;
+      color: var(--gold);
+      margin: 18px 0 10px;
+      font-family: 'Cinzel', serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--gold);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <div class="brand">
-        <h1 id="site-title">Navalhas Barber Shop</h1>
-        <p id="site-subtitle">Estilo, precisão e tradição</p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="logo-wrap">
+        <div class="logo-badge">✂</div>
+        <div>
+          <div class="logo-title">Navalhas</div>
+          <div class="logo-sub">Barber Shop</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button id="open-admin-btn" class="btn btn-outline" type="button">🔒 Admin</button>
       </div>
-      <div>
-        <a id="booking-link" class="btn" href="https://inbarberapp.com" target="_blank" rel="noopener">Agendar Horário</a>
-        <button id="toggle-admin-btn" class="btn btn-secondary" type="button">🔒 Área do Barbeiro</button>
-      </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="card">
-      <h2>Sobre a Barbearia</h2>
-      <p id="site-about" style="margin-top: 8px; color: var(--muted);">
-        Atendimento especializado com tradição e cuidado nos detalhes.
-      </p>
-    </section>
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Penha • São Paulo</div>
+        <h1 id="hero-title">Tradição na <em>Navalhas, estilo campeão.</em></h1>
+        <p class="lead" id="hero-subtitle">
+          Cortes, barba e acabamentos com a equipe campeã do Hair Brasil. Faça seu agendamento exclusivamente pelo nosso link de agendamento.
+        </p>
 
-    <section id="admin-panel" class="card hidden">
-      <h2>Painel Administrativo</h2>
-      <div id="login-box">
-        <label>E-mail do barbeiro
-          <input id="admin-email" type="email" placeholder="barbeiro@exemplo.com" />
-        </label>
-        <label>Senha
-          <input id="admin-password" type="password" placeholder="••••••••" />
-        </label>
-        <button id="login-btn" class="btn" type="button">Entrar</button>
-      </div>
+        <div class="hero-btns">
+          <a id="cta-hero-booking" href="https://inbarberapp.com" target="_blank" rel="noopener" class="btn btn-gold">
+            Agendar horário ↗
+          </a>
+          <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+        </div>
 
-      <div id="editor-box" class="hidden">
-        <label>Título da barbearia
-          <input id="input-title" type="text" />
-        </label>
-        <label>Subtítulo / chamada
-          <input id="input-subtitle" type="text" />
-        </label>
-        <label>Descrição / avisos
-          <textarea id="input-about" rows="3"></textarea>
-        </label>
-        <label>Link de agendamento
-          <input id="input-booking" type="url" />
-        </label>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button id="save-btn" class="btn" type="button">Salvar no Firestore</button>
-          <button id="logout-btn" class="btn btn-secondary" type="button">Sair</button>
+        <div class="stats-row">
+          <div>
+            <div class="stat-num" id="stat-years">17</div>
+            <div class="stat-label">Anos de Navalha</div>
+          </div>
+          <div>
+            <div class="stat-num" id="stat-barbers">3</div>
+            <div class="stat-label">Barbeiros</div>
+          </div>
+          <div>
+            <div class="stat-num">Hair Brasil</div>
+            <div class="stat-label">Equipe Campeã</div>
+          </div>
+        </div>
+
+        <!-- Espaço vazio para banner Hair Brasil -->
+        <div class="photo-slot" id="slot-banner">
+          <img id="img-banner" alt="Banner Hair Brasil — Navalhas Barber Shop" />
+          <div class="photo-placeholder">
+            <strong>Espaço para Banner / Conquista</strong>
+            Adicione o link da imagem no modo Admin
+          </div>
         </div>
       </div>
-
-      <p id="admin-status" class="status"></p>
     </section>
-  </div>
+
+    <!-- NOSSA HISTÓRIA & EQUIPE -->
+    <section id="historia" class="block">
+      <div class="container">
+        <div class="section-tag">Nossa História</div>
+        <h2 class="section-title" id="story-title">Da Bahia para São Paulo, com a navalhas Barber Shop.</h2>
+
+        <div class="story-text" id="story-body">
+          <p>
+            A Navalhas nasceu do sonho de Isaac Trindade. Baiano, ele trouxe para São Paulo a disciplina e o capricho de quem aprendeu o ofício cedo e já soma 17 anos de profissão.
+          </p>
+          <p>
+            Ao lado do irmão Cassiano Oliveira, o Kaká Navalhas, transformou a barbearia em ponto de encontro na Penha. Depois chegou João Pedro, o Paraíba, completando um time que respira técnica e respeito pelo cliente.
+          </p>
+          <p>
+            Esse trabalho levou a equipe ao topo: a conquista no campeonato Hair Brasil, prova de que cada degradê e cada barba alinhada aqui é feito com nível de competição.
+          </p>
+        </div>
+
+        <!-- Espaço vazio para foto da equipe -->
+        <div class="photo-slot team-slot" id="slot-team">
+          <img id="img-team" alt="Equipe Navalhas Barber Shop" />
+          <div class="photo-placeholder">
+            <strong>Espaço para Foto da Equipe</strong>
+            Adicione o link da foto no modo Admin
+          </div>
+        </div>
+
+        <div class="barbers-grid">
+          <article class="barber-card">
+            <div class="barber-icon">✂</div>
+            <h3>Isaac Trindade</h3>
+            <p>17 anos de profissão. Nascido na Bahia, é referência em degradê e acabamento na navalha.</p>
+            <span class="pill">Fundador</span>
+          </article>
+
+          <article class="barber-card">
+            <div class="barber-icon">✦</div>
+            <h3>Kaká Navalhas</h3>
+            <p>Cassiano Oliveira, irmão do Isaac. Mestre em barba, desenhos e freestyle.</p>
+            <span class="pill">Barbeiro</span>
+          </article>
+
+          <article class="barber-card">
+            <div class="barber-icon">★</div>
+            <h3>Paraíba</h3>
+            <p>João Pedro traz precisão e cortes modernos para quem quer sair na régua.</p>
+            <span class="pill">Barbeiro • 11 anos de profissão</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS E PREÇOS -->
+    <section id="servicos" class="block">
+      <div class="container">
+        <div class="section-tag">Serviços e Preços</div>
+        <h2 class="section-title">Escolha o seu estilo</h2>
+
+        <div class="services-stack">
+          <div class="price-card">
+            <h3>Cortes</h3>
+            <div class="service-row"><span>Corte masculino</span><span class="service-price">R$ 45</span></div>
+            <div class="service-row"><span>Corte penteado</span><span class="service-price">R$ 60</span></div>
+            <div class="service-row"><span>Corte completo</span><span class="service-price">R$ 75</span></div>
+          </div>
+
+          <div class="price-card">
+            <h3>Combos</h3>
+            <div class="service-row"><span>Corte + sobrancelha</span><span class="service-price">R$ 50</span></div>
+            <div class="service-row"><span>Corte + barba</span><span class="service-price">R$ 80</span></div>
+          </div>
+
+          <div class="price-card">
+            <h3>Barba e sobrancelha</h3>
+            <div class="service-row"><span>Barba</span><span class="service-price">R$ 35</span></div>
+            <div class="service-row"><span>Sobrancelha</span><span class="service-price">R$ 10</span></div>
+          </div>
+
+          <div class="price-card">
+            <h3>Tratamentos e química</h3>
+            <div class="service-row"><span>Hidratação</span><span class="service-price">R$ 25</span></div>
+            <div class="service-row"><span>Progressiva</span><span class="service-price">R$ 100</span></div>
+            <div class="service-row"><span>Botox capilar</span><span class="service-price">R$ 100</span></div>
+            <div class="service-row"><span>Relaxamento</span><span class="service-price">R$ 70</span></div>
+            <div class="service-row"><span>Esfoliação facial</span><span class="service-price">R$ 45</span></div>
+            <div class="service-row"><span>Luzes</span><span class="service-price">R$ 150</span></div>
+            <div class="service-row"><span>Pigmentação</span><span class="service-price">R$ 30</span></div>
+          </div>
+        </div>
+
+        <p class="payment-note" id="payment-note">Pagamento em dinheiro, Pix ou cartão.</p>
+      </div>
+    </section>
+
+    <!-- TRABALHOS E CONQUISTAS -->
+    <section id="trabalhos" class="block">
+      <div class="container">
+        <div class="section-tag">Nosso Trabalho</div>
+        <h2 class="section-title">Trabalhos e conquistas</h2>
+
+        <!-- 6 espaços vazios para fotos dos trabalhos -->
+        <div class="gallery-grid">
+          <div class="photo-slot gallery-slot" id="slot-work-1">
+            <img id="img-work-1" alt="Trabalho 1" />
+            <div class="photo-placeholder"><strong>Foto 1</strong>Modo Admin</div>
+          </div>
+          <div class="photo-slot gallery-slot" id="slot-work-2">
+            <img id="img-work-2" alt="Trabalho 2" />
+            <div class="photo-placeholder"><strong>Foto 2</strong>Modo Admin</div>
+          </div>
+          <div class="photo-slot gallery-slot" id="slot-work-3">
+            <img id="img-work-3" alt="Trabalho 3" />
+            <div class="photo-placeholder"><strong>Foto 3</strong>Modo Admin</div>
+          </div>
+          <div class="photo-slot gallery-slot" id="slot-work-4">
+            <img id="img-work-4" alt="Trabalho 4" />
+            <div class="photo-placeholder"><strong>Foto 4</strong>Modo Admin</div>
+          </div>
+          <div class="photo-slot gallery-slot" id="slot-work-5">
+            <img id="img-work-5" alt="Trabalho 5" />
+            <div class="photo-placeholder"><strong>Foto 5</strong>Modo Admin</div>
+          </div>
+          <div class="photo-slot gallery-slot" id="slot-work-6">
+            <img id="img-work-6" alt="Trabalho 6" />
+            <div class="photo-placeholder"><strong>Foto 6</strong>Modo Admin</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAMENTO E CONTATO -->
+    <section id="agendamento" class="block">
+      <div class="container">
+        <div class="section-tag">Seu Próximo Corte</div>
+        <h2 class="section-title">Agende pelo nosso link oficial</h2>
+        <p style="color: var(--muted);">
+          Para escolher o serviço, barbeiro e horário, faça seu agendamento exclusivamente pelo link oficial. Não realizamos reservas por este site ou por mensagem.
+        </p>
+
+        <ul class="info-list">
+          <li>📍 <span id="info-location">Penha SP - Zona Leste, São Paulo</span></li>
+          <li>📞 <span id="info-phone">+55 (11) 91024-9213</span></li>
+          <li>🕒 <span id="info-hours">Atendimento das 08h às 21h</span></li>
+        </ul>
+
+        <div class="cta-box">
+          <h3>Agendar horário</h3>
+          <p>O agendamento é feito somente na plataforma oficial. Acesse o link para consultar a disponibilidade e concluir sua reserva por lá.</p>
+          <a id="cta-box-booking" href="https://inbarberapp.com" target="_blank" rel="noopener" class="btn btn-gold">
+            Ir para agendamento ↗
+          </a>
+        </div>
+
+        <div class="cta-box">
+          <h3>Gerenciar agendamentos</h3>
+          <p>Todos os agendamentos são realizados e gerenciados exclusivamente pelo link oficial.</p>
+          <a id="cta-manage-booking" href="https://inbarberapp.com" target="_blank" rel="noopener" class="btn btn-outline">
+            Acessar meus horários ↗
+          </a>
+        </div>
+
+        <div class="cta-box" style="text-align: center;">
+          <div class="section-tag">A Navalhas Te Espera</div>
+          <h3 style="font-size: 1.6rem;">Vamos marcar?</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;">
+            <a id="cta-footer-booking" href="https://inbarberapp.com" target="_blank" rel="noopener" class="btn btn-gold">
+              📅 Agendar pelo link oficial
+            </a>
+            <a id="cta-instagram" href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-outline">
+              ◎ Ver Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL ADMINISTRATIVO (FIREBASE AUTH + FIRESTORE) -->
+    <section id="admin-section" class="block hidden">
+      <div class="container">
+        <div class="section-tag">Acesso Restrito</div>
+        <h2 class="section-title">Área do Barbeiro (Isaac)</h2>
+
+        <div id="login-box" class="cta-box">
+          <label>
+            E-mail
+            <input id="admin-email" type="email" placeholder="isaac@navalhas.com" autocomplete="username" />
+          </label>
+          <label>
+            Senha
+            <input id="admin-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+          </label>
+          <button id="login-btn" class="btn btn-gold" type="button">Entrar</button>
+        </div>
+
+        <div id="editor-box" class="cta-box hidden">
+          <div class="admin-subtitle">Informações e Links</div>
+          <label>
+            Chamada principal (Hero)
+            <input id="edit-subtitle" type="text" />
+          </label>
+          <label>
+            Link oficial de agendamento
+            <input id="edit-booking-url" type="url" />
+          </label>
+          <label>
+            Horário de atendimento
+            <input id="edit-hours" type="text" />
+          </label>
+          <label>
+            Telefone / WhatsApp
+            <input id="edit-phone" type="text" />
+          </label>
+
+          <div class="admin-subtitle">Links das Imagens (opcional)</div>
+          <label>
+            Banner Hair Brasil (URL)
+            <input id="edit-img-banner" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            Foto da Equipe (URL)
+            <input id="edit-img-team" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            Trabalho 1 (URL)
+            <input id="edit-img-work-1" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            Trabalho 2 (URL)
+            <input id="edit-img-work-2" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            Trabalho 3 (URL)
+            <input id="edit-img-work-3" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            Trabalho 4 (URL)
+            <input id="edit-img-work-4" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            Trabalho 5 (URL)
+            <input id="edit-img-work-5" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            Trabalho 6 (URL)
+            <input id="edit-img-work-6" type="url" placeholder="https://..." />
+          </label>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+            <button id="save-btn" class="btn btn-gold" type="button">Salvar alterações</button>
+            <button id="logout-btn" class="btn btn-outline" type="button">Sair</button>
+          </div>
+        </div>
+
+        <p id="admin-status" class="status-msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Navalhas Barber Shop. Todos os direitos reservados.
+    </div>
+  </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Cole aqui o firebaseConfig do projeto navalhas-barber-1b9db
+    // Preencha com os dados do projeto navalhas-barber-1b9db no Firebase Console
     const firebaseConfig = {
-      apiKey: "COLE_SUA_API_KEY",
+      apiKey: "SUA_API_KEY",
       authDomain: "navalhas-barber-1b9db.firebaseapp.com",
       projectId: "navalhas-barber-1b9db",
       storageBucket: "navalhas-barber-1b9db.appspot.com",
-      messagingSenderId: "COLE_SENDER_ID",
-      appId: "COLE_APP_ID"
+      messagingSenderId: "SEU_SENDER_ID",
+      appId: "SEU_APP_ID"
     };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const configRef = doc(db, "navalhas_config", "principal");
+    const configDocRef = doc(db, "navalhas_config", "principal");
 
-    const els = {
-      siteTitle: document.getElementById("site-title"),
-      siteSubtitle: document.getElementById("site-subtitle"),
-      siteAbout: document.getElementById("site-about"),
-      bookingLink: document.getElementById("booking-link"),
-      toggleAdminBtn: document.getElementById("toggle-admin-btn"),
-      adminPanel: document.getElementById("admin-panel"),
+    const imageSlots = [
+      { key: "bannerUrl", imgId: "img-banner", slotId: "slot-banner", inputId: "edit-img-banner" },
+      { key: "teamUrl", imgId: "img-team", slotId: "slot-team", inputId: "edit-img-team" },
+      { key: "work1Url", imgId: "img-work-1", slotId: "slot-work-1", inputId: "edit-img-work-1" },
+      { key: "work2Url", imgId: "img-work-2", slotId: "slot-work-2", inputId: "edit-img-work-2" },
+      { key: "work3Url", imgId: "img-work-3", slotId: "slot-work-3", inputId: "edit-img-work-3" },
+      { key: "work4Url", imgId: "img-work-4", slotId: "slot-work-4", inputId: "edit-img-work-4" },
+      { key: "work5Url", imgId: "img-work-5", slotId: "slot-work-5", inputId: "edit-img-work-5" },
+      { key: "work6Url", imgId: "img-work-6", slotId: "slot-work-6", inputId: "edit-img-work-6" }
+    ];
+
+    const ui = {
+      openAdminBtn: document.getElementById("open-admin-btn"),
+      adminSection: document.getElementById("admin-section"),
       loginBox: document.getElementById("login-box"),
       editorBox: document.getElementById("editor-box"),
       emailInput: document.getElementById("admin-email"),
@@ -117,73 +853,132 @@
       loginBtn: document.getElementById("login-btn"),
       logoutBtn: document.getElementById("logout-btn"),
       saveBtn: document.getElementById("save-btn"),
-      inputTitle: document.getElementById("input-title"),
-      inputSubtitle: document.getElementById("input-subtitle"),
-      inputAbout: document.getElementById("input-about"),
-      inputBooking: document.getElementById("input-booking"),
-      status: document.getElementById("admin-status")
+      status: document.getElementById("admin-status"),
+      heroSubtitle: document.getElementById("hero-subtitle"),
+      infoHours: document.getElementById("info-hours"),
+      infoPhone: document.getElementById("info-phone"),
+      editSubtitle: document.getElementById("edit-subtitle"),
+      editBookingUrl: document.getElementById("edit-booking-url"),
+      editHours: document.getElementById("edit-hours"),
+      editPhone: document.getElementById("edit-phone"),
+      bookingLinks: [
+        document.getElementById("cta-hero-booking"),
+        document.getElementById("cta-box-booking"),
+        document.getElementById("cta-manage-booking"),
+        document.getElementById("cta-footer-booking")
+      ]
     };
 
-    function applyData(data) {
+    function setPhotoSlot(url, imgId, slotId, inputId) {
+      const imgEl = document.getElementById(imgId);
+      const slotEl = document.getElementById(slotId);
+      const inputEl = document.getElementById(inputId);
+      const cleanUrl = (url || "").trim();
+
+      if (inputEl && cleanUrl) {
+        inputEl.value = cleanUrl;
+      }
+
+      if (cleanUrl) {
+        imgEl.src = cleanUrl;
+        slotEl.classList.add("has-image");
+      } else {
+        imgEl.removeAttribute("src");
+        slotEl.classList.remove("has-image");
+      }
+    }
+
+    function applyConfig(data) {
       if (!data) return;
-      if (data.title) { els.siteTitle.textContent = data.title; els.inputTitle.value = data.title; }
-      if (data.subtitle) { els.siteSubtitle.textContent = data.subtitle; els.inputSubtitle.value = data.subtitle; }
-      if (data.about) { els.siteAbout.textContent = data.about; els.inputAbout.value = data.about; }
-      if (data.bookingUrl) { els.bookingLink.href = data.bookingUrl; els.inputBooking.value = data.bookingUrl; }
+      if (data.subtitle) {
+        ui.heroSubtitle.textContent = data.subtitle;
+        ui.editSubtitle.value = data.subtitle;
+      }
+      if (data.hours) {
+        ui.infoHours.textContent = data.hours;
+        ui.editHours.value = data.hours;
+      }
+      if (data.phone) {
+        ui.infoPhone.textContent = data.phone;
+        ui.editPhone.value = data.phone;
+      }
+      if (data.bookingUrl) {
+        ui.bookingLinks.forEach((el) => {
+          if (el) el.href = data.bookingUrl;
+        });
+        ui.editBookingUrl.value = data.bookingUrl;
+      }
+
+      imageSlots.forEach(({ key, imgId, slotId, inputId }) => {
+        if (Object.prototype.hasOwnProperty.call(data, key)) {
+          setPhotoSlot(data[key], imgId, slotId, inputId);
+        }
+      });
     }
 
     async function loadConfig() {
       try {
-        const snap = await getDoc(configRef);
-        if (snap.exists()) applyData(snap.data());
-      } catch (err) {
-        console.error(err);
+        const snap = await getDoc(configDocRef);
+        if (snap.exists()) {
+          applyConfig(snap.data());
+        }
+      } catch (error) {
+        console.warn("Não foi possível carregar configurações do Firestore:", error);
       }
     }
 
-    els.toggleAdminBtn.addEventListener("click", () => {
-      els.adminPanel.classList.toggle("hidden");
-    });
-
-    els.loginBtn.addEventListener("click", async () => {
-      els.status.textContent = "Autenticando...";
-      try {
-        await signInWithEmailAndPassword(auth, els.emailInput.value.trim(), els.passwordInput.value);
-        els.status.textContent = "Login realizado.";
-      } catch (err) {
-        els.status.textContent = "Erro no login: " + err.message;
+    ui.openAdminBtn.addEventListener("click", () => {
+      ui.adminSection.classList.toggle("hidden");
+      if (!ui.adminSection.classList.contains("hidden")) {
+        ui.adminSection.scrollIntoView({ behavior: "smooth" });
       }
     });
 
-    els.logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-      els.status.textContent = "Sessão encerrada.";
+    ui.loginBtn.addEventListener("click", async () => {
+      ui.status.textContent = "Entrando...";
+      try {
+        await signInWithEmailAndPassword(auth, ui.emailInput.value.trim(), ui.passwordInput.value);
+        ui.status.textContent = "Autenticado com sucesso.";
+      } catch (error) {
+        ui.status.textContent = "Erro ao entrar: " + error.message;
+      }
     });
 
-    els.saveBtn.addEventListener("click", async () => {
-      els.status.textContent = "Salvando alterações...";
+    ui.logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      ui.status.textContent = "Sessão encerrada.";
+    });
+
+    ui.saveBtn.addEventListener("click", async () => {
+      ui.status.textContent = "Salvando no Firestore...";
       const payload = {
-        title: els.inputTitle.value.trim(),
-        subtitle: els.inputSubtitle.value.trim(),
-        about: els.inputAbout.value.trim(),
-        bookingUrl: els.inputBooking.value.trim()
+        subtitle: ui.editSubtitle.value.trim(),
+        bookingUrl: ui.editBookingUrl.value.trim(),
+        hours: ui.editHours.value.trim(),
+        phone: ui.editPhone.value.trim()
       };
+
+      imageSlots.forEach(({ key, inputId }) => {
+        const inputEl = document.getElementById(inputId);
+        payload[key] = inputEl ? inputEl.value.trim() : "";
+      });
+
       try {
-        await setDoc(configRef, payload, { merge: true });
-        applyData(payload);
-        els.status.textContent = "Alterações salvas com sucesso!";
-      } catch (err) {
-        els.status.textContent = "Erro ao salvar: " + err.message;
+        await setDoc(configDocRef, payload, { merge: true });
+        applyConfig(payload);
+        ui.status.textContent = "Alterações salvas com sucesso!";
+      } catch (error) {
+        ui.status.textContent = "Erro ao salvar: " + error.message;
       }
     });
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        els.loginBox.classList.add("hidden");
-        els.editorBox.classList.remove("hidden");
+        ui.loginBox.classList.add("hidden");
+        ui.editorBox.classList.remove("hidden");
       } else {
-        els.loginBox.classList.remove("hidden");
-        els.editorBox.classList.add("hidden");
+        ui.loginBox.classList.remove("hidden");
+        ui.editorBox.classList.add("hidden");
       }
     });
 
